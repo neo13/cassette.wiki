@@ -30,7 +30,10 @@ Model-View-Controller is a software architecture pattern which breaks a project 
 
 <p id="figure-1" align="center"><img width="250" src="https://upload.wikimedia.org/wikipedia/commons/a/a0/MVC-Process.svg" alt="Figure 1: MVC Architecture, image from wikipedia" title="Figure 1: MVC Architecture, image from wikipedia"></p>
 
-*Model* represents the section of solution which handles data. *View* represents the part of solution which interacts with user. Interaction with user can be viewed from two general perspectives: 1. presentation of data to user, and 2. manipulation of data.
+*Model* represents the section of solution which handles data. Model is highly dependent on problem domain and not much on application. On the other hand, *View* denotes the part of solution which presents data to user. In contrast to Model, View is highly dependent on application and less on application. A Model-View pattern on its own can be useful for a number of problems, however an overwhelming number of problems require a mechanism to fully interact with user. Interaction with user can be viewed from two general perspectives: 1. presentation of data to user, and 2. manipulation of data by user. *Controller* is the section which lets user manipulate data in various ways.
 
+For more information about MVC, a very easy to read article by [@adamwattis](https://github.com/adamwattis/) can be found [here](https://medium.freecodecamp.org/simplified-explanation-to-mvc-5d307796df30)
+
+In recent years, MVC pattern has been extensively used in Back-end web development with examples as glorious as *ruby on rails*, *django* and my favorite *Laravel*. In front-end, however, 
 
 ## 4. Getting started 
