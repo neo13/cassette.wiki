@@ -186,10 +186,17 @@ With this configuring babel is done and we are ready to move on, at least for no
 ### 1.3 Modular JavaScript
 We are gonna use Webpack and npm to install and bundle our modules. If you're not still sure what is a JavaScript module and how we are going to use it, go ahead and read about in [suggested reading #4](https://medium.freecodecamp.org/javascript-modules-a-beginner-s-guide-783f7d7a5fcc). Also, if you're not familiar with webpack, [@drenther](https://github.com/drenther) has wrote a good introductory blogpost about it which you can find in [suggested reading #3](https://medium.com/beginners-guide-to-mobile-web-development/introduction-to-webpack-4-e528a6b3fc16). 
 
-To setup webpack go ahead and create an empty file in your projects root folder and name it `webpack.config.js`.
+To setup webpack go ahead and create an empty file in your projects root folder and name it `webpack.common.js`.
 
 ```
-$ touch webpack.config.js
+$ touch webpack.common.js
+```
+
+`webpack.common.js` contains all the settings that are common between your production and development mode. Now, go ahead and create some specific files for your production and development modes:
+
+```
+$ touch webpack.development.js
+$ touch webpack.production.js
 ```
 
 Your folder should look something like this for now:
@@ -203,10 +210,67 @@ Your folder should look something like this for now:
 |   |   ├── components
 |   |   ├── index.jsx
 |   |   ├── test.js
+|   ├── .babelrc
 |   ├── package.json
-|   ├── webpack.config.js
+|   ├── package-lock.json
+|   ├── webpack.common.js
+|   ├── webpack.development.js
+|   ├── webpack.production.js
 ```
-Now, open `webpack.config.js` with your favorite editor and paste the following code inside:
+**Note** that there is a file named `package-lock.json` in your projects root directory. Read all about this file and why is it created [here](https://docs.npmjs.com/files/package-lock.json).
+
+Now's a good time to install all the packages which make webpack work. Go ahead and paste the following line in your command line program:
+
+```
+npm install --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin style-loader css-loader sass-loader node-sass mini-css-extract-plugin
+```
+
+While your packages are getting installed, lets talk about what all this packages are and what they do and more importantly why do we need them:
+
+* webpack: Webpack is a bundling tool. It gets all our code and creates a bundle which later we can add to our html file. You can read more about webpack in our [suggested reading #3](https://medium.com/beginners-guide-to-mobile-web-development/introduction-to-webpack-4-e528a6b3fc16).
+
+* webpack-cli: The "cli" at the end of this package indicates that this package creates an command line interface for webpack, which later on would save us from tons of headaches.
+
+* webpack-dev-server: This packages creates a simple static server which we will use to test our code. Of course, this server is not good enough for production and should be replaced with a proper server before you decide to publish your code(most of the times you don't even need to worry about it, this is job for back-end developers.)
+
+The next four packages are not really essential for this tutorial, however I found them to be quite useful and I think adding them here (if only to advocate the best practice) would make this tutorial more practical.
+
+* html-webpack-plugin: This is very handy package which helps you create and use your html files with webpack.
+
+* style-loader: One of the good things about modular programming is the fact that you can separate your code into different components. This would help simplify your code, give it a good structure and reduce the cost of maintenance. We already know that webpack is handling this process for JavaScript file but you can also extend it to styling. This package lets you load a style file into your JavaScript module, enabling you to separate and localize your styles to your components. We will talk about this a little bit more at the end of this tutorial but I'm sure styling would have its very own tutorial before the end of this series.   
+
+* css-loader: This package helps webpack resolve css dependencies (which are stated by `@import` clause in your css files).
+
+* sass-loader: SASS is a super-set of css language which brings lots of good features such as variables to css. This package enables webpack to work with SASS stylesheets. 
+
+* node-sass: The main code which translates SASS to css. It's crucial for your webpack to work properly with SASS stylesheets but you just have to install it and that's it. 
+
+* mini-css-extract-plugin: This package lets webpack to output translated and resolve css styles into different files or chunks.
+
+After installing all them packages, your package.json file should look something like this:
+
+```
+...
+  "devDependencies": {
+    "babel-core": "^6.26.3",
+    "babel-loader": "^7.1.5",
+    "babel-preset-env": "^1.7.0",
+    "babel-preset-react": "^6.24.1",
+    "babel-preset-stage-0": "^6.24.1",
+    "css-loader": "^1.0.0",
+    "html-webpack-plugin": "^3.2.0",
+    "mini-css-extract-plugin": "^0.4.1",
+    "node-sass": "^4.9.2",
+    "sass-loader": "^7.0.3",
+    "style-loader": "^0.21.0",
+    "webpack": "^4.16.0",
+    "webpack-cli": "^3.0.8",
+    "webpack-dev-server": "^3.1.4"
+  }
+...
+```
+
+Ok, now that we know what's what, at least to some extent, lets start setting up our webpack configurations. To start, lets open `webpack.common.js` in your favorite text editor and paste the following code there:
 
 ```
 
