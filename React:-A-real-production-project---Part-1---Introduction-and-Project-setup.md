@@ -222,7 +222,7 @@ Your folder should look something like this for now:
 Now's a good time to install all the packages which make webpack work. Go ahead and paste the following line in your command line program:
 
 ```
-npm install --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin style-loader css-loader sass-loader node-sass mini-css-extract-plugin
+npm install --save-dev webpack webpack-cli webpack-dev-server webpack-merge html-webpack-plugin style-loader css-loader sass-loader node-sass mini-css-extract-plugin
 ```
 
 While your packages are getting installed, lets talk about what all this packages are and what they do and more importantly why do we need them:
@@ -232,6 +232,8 @@ While your packages are getting installed, lets talk about what all this package
 * webpack-cli: The "cli" at the end of this package indicates that this package creates an command line interface for webpack, which later on would save us from tons of headaches.
 
 * webpack-dev-server: This packages creates a simple static server which we will use to test our code. Of course, this server is not good enough for production and should be replaced with a proper server before you decide to publish your code(most of the times you don't even need to worry about it, this is job for back-end developers.)
+
+* webpack-merge: Webpack 4 introduced a new feature which lets us split our production configuration from our development configuration. To do that we create a common configuration which consists of settings which are shared between production and development environment, then using this package we merge that common configuration with environment specific settings and create a new configuration. We can also, create two totally different sets of configurations(which is how we did it before webpack 4) but this way you minimize your code duplicity.
 
 The next four packages are not really essential for this tutorial, however I found them to be quite useful and I think adding them here (if only to advocate the best practice) would make this tutorial more practical.
 
@@ -265,7 +267,8 @@ After installing all them packages, your package.json file should look something
     "style-loader": "^0.21.0",
     "webpack": "^4.16.0",
     "webpack-cli": "^3.0.8",
-    "webpack-dev-server": "^3.1.4"
+    "webpack-dev-server": "^3.1.4",
+    "webpack-merge": "^4.1.3"
   }
 ...
 ```
@@ -273,5 +276,32 @@ After installing all them packages, your package.json file should look something
 Ok, now that we know what's what, at least to some extent, lets start setting up our webpack configurations. To start, lets open `webpack.common.js` in your favorite text editor and paste the following code there:
 
 ```
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
 
+module.exports = {
+  entry: {
+    app: './source/index.jsx'
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      title: 'Cassette',
+      template: './source/index.html'
+    })
+  ],
+  output: {
+    filename: '[name].bundle.js',
+    path: path.resolve(__dirname, 'dist')
+  }
+};
 ``` 
+
+Now, let see what's what here:
+
+1. `const path = require('path');`: This line of our code loads path library. This library is very handy when working with OS paths. You can read all about it [here](https://nodejs.org/api/path.html).
+
+2. `const HtmlWebpackPlugin = require('html-webpack-plugin');`: Similar to line 1, this line of code is also about loading a nodejs library. If you recall, we talked a little bit about html-webpack-plugin before and now your gonna see it at work.
+
+3. `module.exports = { ... }`: This part of nodes module management syntax. You can read all about it [here](https://nodejs.org/api/modules.html). What is important to us is that we should put the webpack configuration in `module.exports` as an Object (a.k.a dictionary). Next we see what this configurations are.
+
+4. `entry: { app: './source/index.jsx' },`: 
