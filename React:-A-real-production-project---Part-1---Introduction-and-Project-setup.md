@@ -33,7 +33,7 @@ The command `npm init` initializes your project and creates a file `package.json
 package name: (cassette) cassette
 version: (1.0.0) 0.0.1
 description: Cassette is modular html5 music player powered by React 
-entry point: (index.js) source/index.jsx
+entry point: (index.js) source/index.html
 test command: [leave it empty for now]
 git repository: https://github.com/neo13/cassette
 keywords: React, html5-audio-tag, player
@@ -55,8 +55,8 @@ The next step would be to create the folder which will contain your source code 
 $ mkdir source
 $ cd source
 $ mkdir components
-$ touch tests.js
 $ touch index.jsx
+$ touch index.html
 ```
 
 Your folder should look something like this for now:
@@ -69,7 +69,7 @@ Your folder should look something like this for now:
 |   |   ├── .
 |   |   ├── components
 |   |   ├── index.jsx
-|   |   ├── test.js
+|   |   ├── index.html
 |   ├── package.json
 ```
 
@@ -81,7 +81,7 @@ The downside to ECMAScript is that it's not supported in all browsers yet. Altho
 To start, go ahead and run the following command in your command line program:
 
 ```
-npm install --save-dev babel-preset-env babel-preset-react babel-preset-stage-2 babel-core babel-loader
+npm install --save-dev @babel/preset-env @babel/preset-react @babel/preset-stage-2 @babel/core "babel-loader@^8.0.0-beta.4"
 ```
 
 The command `npm install [package name 1] [package name 2] ... ` would install the packages you've requested. When you add `--save-dev` to this command, npm not only installs your packages but also adds them into your dependency lists in your package.json file. Go ahead and open your package.json file. You should be able to see a "devDependencies" object added your package.json file:
@@ -89,25 +89,25 @@ The command `npm install [package name 1] [package name 2] ... ` would install t
 ```
 ...
 "devDependencies": {
-    "babel-core": "^6.26.3",
-    "babel-loader": "^7.1.5",
-    "babel-preset-env": "^1.7.0",
-    "babel-preset-react": "^6.24.1",
-    "babel-preset-stage-2": "^6.24.1"
+    "@babel/core": "^7.0.0-beta.54",
+    "@babel/preset-env": "^7.0.0-beta.54",
+    "@babel/preset-react": "^7.0.0-beta.54",
+    "@babel/preset-stage-2": "^7.0.0-beta.54",
+    "babel-loader": "^8.0.0-beta.4"
   }
 ```
 
 Later, when you want to publish your code dependency lists would make sure that every package that your code needs to run smoothly are there. We will talk about this in more detail later. For now, lets see what are this packages that we installed:
 
-* babel-core: This package contains the main mechanism for converting ECMAScript to legacy JavaScript.
+* @babel/core: This package contains the main mechanism for converting ECMAScript to legacy JavaScript.
 
-* babel-loader: This package links babel to webpack for bundling ECMAScript codes. We will talk about this plugin in detail at [1.3 Modular JavaScript](#13-modular-javascript)
+* babel-loader: This package links babel to webpack for bundling ECMAScript codes. We will talk about this plugin in detail at [1.3 Modular JavaScript](#13-modular-javascript). 
 
-* babel-preset-env: This package contains the latest presets and plugins produced with people at babel. Each plugin implements one or more features introduced at different versions of ECMAScript. That being said, don't get yourself overwhelmed with this, it's just not that important for you, yet.
+* @babel/preset-env: This package contains the latest presets and plugins produced with people at babel. Each plugin implements one or more features introduced at different versions of ECMAScript. That being said, don't get yourself overwhelmed with this, it's just not that important for you, yet.
 
-* babel-preset-react: This package contains all the features which you need to make babel work with react. Ain't this sweet?
+* @babel/preset-react: This package contains all the features which you need to make babel work with react. Ain't this sweet?
 
-* babel-preset-stage-2: This package contains yet more features, some of which are still not that stable. Is it really useful to us? It might be, for example when we'll talk about state management and Mobx we are gonna use decorator which are not yet included in preset-env. You can read more about what is this really mean [here](https://stackoverflow.com/questions/37251552/whats-the-difference-between-babel-preset-stage-0-babel-preset-stage-1-etc) but again, it's just not that important for you, yet.
+* @babel/preset-stage-2: This package contains yet more features, some of which are still not that stable. Is it really useful to us? It might be, for example when we'll talk about state management and Mobx we are gonna use decorator which are not yet included in preset-env. You can read more about what is this really mean [here](https://stackoverflow.com/questions/37251552/whats-the-difference-between-babel-preset-stage-0-babel-preset-stage-1-etc) but again, it's just not that important for you, yet.
 
 The last thing that we have to do to wrap this section, is to create a config file for babel go ahead and type in your command line program:
 
@@ -121,16 +121,16 @@ then open your `.babelrc` file with a text editor and paste the following code i
 {
     "presets": [
         [    
-            "env",
+            "@babel/preset-env",
             {
                 "targets": {
                     "browsers": ["last 2 versions"]
                 }
             }
         ],
-        "react",
+        "@babel/preset-react",
         [
-            "stage-2",
+            "@babel/preset-stage-2",
             {
                 "decoratorsLegacy": true
             }
@@ -144,7 +144,7 @@ Here, we tell babel which presets and plugins we need for our project. First, we
 ```
 ...
         [    
-            "env",
+            "@babel/preset-env",
             {
                 "targets": {
                     "browsers": ["last 2 versions"]
@@ -160,7 +160,7 @@ Then we declare that we need `preset-react`:
 
 ```
 ...
-        "react",
+        "@babel/preset-react",
 ...
 ```
 easy enough, eh?
@@ -170,7 +170,7 @@ Next, we add `preset-stage-2` to the bunch:
 ```
 ...
         [
-            "stage-2",
+            "@babel/preset-stage-2",
             {
                 "decoratorsLegacy": true
             }
@@ -209,7 +209,7 @@ Your folder should look something like this for now:
 |   |   ├── .
 |   |   ├── components
 |   |   ├── index.jsx
-|   |   ├── test.js
+|   |   ├── index.html
 |   ├── .babelrc
 |   ├── package.json
 |   ├── package-lock.json
@@ -222,7 +222,7 @@ Your folder should look something like this for now:
 Now's a good time to install all the packages which make webpack work. Go ahead and paste the following line in your command line program:
 
 ```
-npm install --save-dev webpack webpack-cli webpack-dev-server webpack-merge html-webpack-plugin style-loader css-loader sass-loader node-sass mini-css-extract-plugin
+npm install --save-dev webpack webpack-cli webpack-dev-server webpack-merge clean-webpack-plugin html-webpack-plugin style-loader css-loader sass-loader node-sass mini-css-extract-plugin autoprefixer postcss-loader file-loader uglifyjs-webpack-plugin
 ```
 
 While your packages are getting installed, lets talk about what all this packages are and what they do and more importantly why do we need them:
@@ -235,7 +235,9 @@ While your packages are getting installed, lets talk about what all this package
 
 * webpack-merge: Webpack 4 introduced a new feature which lets us split our production configuration from our development configuration. To do that we create a common configuration which consists of settings which are shared between production and development environment, then using this package we merge that common configuration with environment specific settings and create a new configuration. We can also, create two totally different sets of configurations(which is how we did it before webpack 4) but this way you minimize your code duplicity.
 
-The next four packages are not really essential for this tutorial, however I found them to be quite useful and I think adding them here (if only to advocate the best practice) would make this tutorial more practical.
+The rest of packages are not really essential for this tutorial, however I found them to be quite useful and I think adding them here (if only to advocate the best practice) would make this tutorial more practical.
+
+* clean-webpack-plugin: This plugin removes the previously build bundles and keeps everything tidy and manageable.
 
 * html-webpack-plugin: This is very handy package which helps you create and use your html files with webpack.
 
@@ -247,29 +249,58 @@ The next four packages are not really essential for this tutorial, however I fou
 
 * node-sass: The main code which translates SASS to css. It's crucial for your webpack to work properly with SASS stylesheets but you just have to install it and that's it. 
 
-* mini-css-extract-plugin: This package lets webpack to output translated and resolve css styles into different files or chunks.
+* mini-css-extract-plugin: This package lets webpack to output translated and resolve css styles into different files or chunks. The problem with style-loader is that it embeds the styling into our JavaScript code which is not very good for production build. This plugin actually solves this problem for our production environment.  
+
+* autoprefixer: Some CSS features come in forms of browser dependent syntax. A simple example would be `border-radius`; Although most of current browser support this syntax the way it is but maybe a couple years ago you had express it as browser specific, like this:
+```
+...
+.round {
+  /* Safari 3-4, iOS 1-3.2, Android 1.6- */
+  -webkit-border-radius: 12px; 
+
+  /* Firefox 1-3.6 */
+  -moz-border-radius: 12px; 
+  
+  /* Opera 10.5, IE 9, Safari 5, Chrome, Firefox 4, iOS 4, Android 2.1+ */
+  border-radius: 12px; 
+}
+/* example from https://css-tricks.com/almanac/properties/b/border-radius/ */
+
+``` 
+This package in combination with postcss-loader does this for you, so you would be sure that you support more older browser. Of course, you probably won't be able to do this for all out-dated browsers.
+
+* postcss-loader: Postcss makes sure that your css code is compatible with most of browsers, as we talked about above. [Here's](https://medium.com/@sunilk/postcss-the-end-of-global-css-is-here-4e645575805b) a good post about this technology and why is it useful.
+
+* file-loader: Similar to what we said about stylesheets, our work would be much more easier if we could localize our static assets (for example images or fonts) to each component. This package lets us do exactly that. We talk about this more when we write our first component.
+
+* uglifyjs-webpack-plugin: This package helps us minimize our code. Read about it [here](https://en.wikipedia.org/wiki/Minification_(programming))
 
 After installing all them packages, your package.json file should look something like this:
 
 ```
 ...
   "devDependencies": {
-    "babel-core": "^6.26.3",
-    "babel-loader": "^7.1.5",
-    "babel-preset-env": "^1.7.0",
-    "babel-preset-react": "^6.24.1",
-    "babel-preset-stage-0": "^6.24.1",
+    "@babel/core": "^7.0.0-beta.54",
+    "@babel/preset-env": "^7.0.0-beta.54",
+    "@babel/preset-react": "^7.0.0-beta.54",
+    "@babel/preset-stage-2": "^7.0.0-beta.54",
+    "autoprefixer": "^9.0.0",
+    "babel-loader": "^8.0.0-beta.4",
+    "clean-webpack-plugin": "^0.1.19",
     "css-loader": "^1.0.0",
+    "file-loader": "^1.1.11",
     "html-webpack-plugin": "^3.2.0",
     "mini-css-extract-plugin": "^0.4.1",
     "node-sass": "^4.9.2",
+    "postcss-loader": "^2.1.6",
     "sass-loader": "^7.0.3",
     "style-loader": "^0.21.0",
-    "webpack": "^4.16.0",
+    "uglifyjs-webpack-plugin": "^1.2.7",
+    "webpack": "^4.16.1",
     "webpack-cli": "^3.0.8",
     "webpack-dev-server": "^3.1.4",
     "webpack-merge": "^4.1.3"
-  }
+  },
 ...
 ```
 
@@ -278,15 +309,44 @@ Ok, now that we know what's what, at least to some extent, lets start setting up
 ```
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CleanWebpackPlugin = require('clean-webpack-plugin');
 
 module.exports = {
   entry: {
     app: './source/index.jsx'
   },
+  resolve: {
+    extensions: ['.js', '.jsx', '.css', '.scss']
+  },
+  module: {
+    rules: [
+      {
+        test: /\.(js|jsx)$/,
+        exclude: /node_modules/,
+        use: {
+          loader: 'babel-loader'
+        }
+      },
+      {
+        test: /\.(png|svg|jpg|gif)$/,
+        use: [
+          'file-loader'
+        ]
+      },
+      {
+        test: /\.(woff|woff2|eot|ttf|otf)$/,
+        use: [
+          'file-loader'
+        ]
+      },
+    ]
+  },
   plugins: [
+    new CleanWebpackPlugin(['dist']),
     new HtmlWebpackPlugin({
       title: 'Cassette',
-      template: './source/index.html'
+      template: './source/index.html',
+      filename: 'index.html'
     })
   ],
   output: {
@@ -301,6 +361,8 @@ Now, let see what's what here:
 1. `const path = require('path');`: This line of our code loads path library. This library is very handy when working with OS paths. You can read all about it [here](https://nodejs.org/api/path.html).
 
 2. `const HtmlWebpackPlugin = require('html-webpack-plugin');`: Similar to line 1, this line of code is also about loading a nodejs library. If you recall, we talked a little bit about html-webpack-plugin before and now your gonna see it at work.
+
+3. `const CleanWebpackPlugin = require('clean-webpack-plugin');`: As we said before, this plugin removes previous builds and keeps your dist folder tidy. Now we get to see how to use it. Here, we load it to our configuration file.
 
 3. `module.exports = { ... }`: This part of nodes module management syntax. You can read all about it [here](https://nodejs.org/api/modules.html). What is important to us is that we should put the webpack configuration in `module.exports` as an Object (a.k.a dictionary). Next we see what this configurations are.
 
